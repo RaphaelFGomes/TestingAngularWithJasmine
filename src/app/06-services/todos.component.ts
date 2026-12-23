@@ -1,7 +1,11 @@
 
+import { Component } from '@angular/core';
 import { TodoService } from './todo.service'
 
-export class TodosComponent { 
+@Component({
+  template: '<p>todos works!</p>'
+})
+export class TodosComponent {
   todos: any[] = [];
   message; 
 
@@ -13,9 +17,10 @@ export class TodosComponent {
 
   add() { 
     var newTodo = { title: '... ' };
-    this.service.add(newTodo).subscribe(
-      t => this.todos.push(t),
-      err => this.message = err);
+    this.service.add(newTodo).subscribe({
+      next: t => this.todos.push(t),
+      error: err => this.message = err
+    });
   }
 
   delete(id) {

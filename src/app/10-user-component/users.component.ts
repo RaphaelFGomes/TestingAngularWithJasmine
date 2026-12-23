@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 
 import { UserService }       from './user.service';
 
+@Component({
+  template: '<p>users works!</p>'
+})
 export class UsersComponent implements OnInit {
   users: any[];
     
@@ -16,12 +19,12 @@ export class UsersComponent implements OnInit {
 			var index = this.users.indexOf(user)
       this.users.splice(index, 1);
 
-			this._service.deleteUser(user.id).subscribe(
-        null, 
-        err => {
+			this._service.deleteUser(user.id).subscribe({
+        error: err => {
           alert("Could not delete the user.");
           this.users.splice(index, 0, user);
-        });
+        }
+      });
 		}
 	}
 }

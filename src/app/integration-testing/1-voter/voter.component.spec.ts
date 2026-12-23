@@ -8,7 +8,7 @@ describe('VoterComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ VoterComponent ]
+      imports: [ VoterComponent ]
     });
 
     fixture = TestBed.createComponent(VoterComponent);

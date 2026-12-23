@@ -4,7 +4,7 @@ import { TodoService } from './todo.service'
 @Component({
   selector: 'app-todos',
   templateUrl: './todos.component.html',
-  styleUrls: ['./todos.component.css']
+  styleUrl: './todos.component.css'
 })
 export class TodosComponent implements OnInit {
   todos: any[] = [];
@@ -18,9 +18,10 @@ export class TodosComponent implements OnInit {
 
   add() { 
     var newTodo = { title: '... ' };
-    this.service.add(newTodo).subscribe(
-      t => this.todos.push(t),
-      err => this.message = err);
+    this.service.add(newTodo).subscribe({
+      next: t => this.todos.push(t),
+      error: err => this.message = err
+    });
   }
 
   delete(id) {

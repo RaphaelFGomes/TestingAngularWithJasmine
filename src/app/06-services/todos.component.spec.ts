@@ -1,6 +1,6 @@
 import { TodosComponent } from './todos.component';
 import { TodoService } from './todo.service';
-import { Observable } from 'rxjs/Observable';
+import { EMPTY, from, throwError } from 'rxjs';
 
 describe('TodosComponent', () => {
   let component: TodosComponent;
@@ -20,12 +20,12 @@ describe('TodosComponent', () => {
     // instead of this, we are using fake information [1, 2, 3]
     spyOn(service, 'getTodos').and.callFake(() => {
       // This is an example how to use in another way
-      // return Observable.from([ [
+      // return from([ [
       //   {id: 1, title: 'a'},
       //   {id: 2, title: 'b'},
       //   {id: 3, title: 'c'},
       // ] ])
-      return Observable.from([ todos ])
+      return from([ todos ])
     });
 
     component.ngOnInit();
@@ -36,7 +36,7 @@ describe('TodosComponent', () => {
 
   it('should call the server to save the change when a new todo item is added', () => {
     let spy = spyOn(service, 'add').and.callFake(t => {
-      return Observable.empty();
+      return EMPTY;
     });
 
     component.add();
@@ -49,9 +49,9 @@ describe('TodosComponent', () => {
     let todo = { id: 1};
     // Using arrow function
     // let spy = spyOn(service, 'add').and.callFake(t => {
-    //   return Observable.from([todo]);
+    //   return from([todo]);
     // });
-    let spy = spyOn(service, 'add').and.returnValue(Observable.from([todo]));
+    let spy = spyOn(service, 'add').and.returnValue(from([todo]));
 
     component.add();
 
@@ -62,7 +62,7 @@ describe('TodosComponent', () => {
   it('should set the message property if server returns an error when adding a new todo', () => {
     let error = 'error from the server';
    
-    let spy = spyOn(service, 'add').and.returnValue(Observable.throw(error));
+    let spy = spyOn(service, 'add').and.returnValue(throwError(() => error));
 
     component.add();
 
@@ -72,7 +72,7 @@ describe('TodosComponent', () => {
 
   it('should call the server to delete a todo item if the user confirms', () => {
    spyOn(window, 'confirm').and.returnValue(true);
-   let spy = spyOn(service, 'delete').and.returnValue(Observable.empty());
+   let spy = spyOn(service, 'delete').and.returnValue(EMPTY);
 
    component.delete(1);
 
@@ -85,7 +85,7 @@ describe('TodosComponent', () => {
 
   it('should NOT call the server to delete a todo item if the user cancels', () => {
     spyOn(window, 'confirm').and.returnValue(false);
-    let spy = spyOn(service, 'delete').and.returnValue(Observable.empty());
+    let spy = spyOn(service, 'delete').and.returnValue(EMPTY);
  
     component.delete(1);
  
