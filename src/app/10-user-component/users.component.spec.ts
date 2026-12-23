@@ -1,10 +1,6 @@
 import { UsersComponent } from './users.component'; 
 import { UserService } from './user.service'; 
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/throw'; 
-import 'rxjs/add/observable/from';
-import 'rxjs/add/observable/empty';
-
+import { EMPTY, from, throwError } from 'rxjs';
 describe('UsersComponent', () => {
   let component: UsersComponent; 
   let service: UserService; 
@@ -16,7 +12,7 @@ describe('UsersComponent', () => {
 
   it('should set users property with the users retrieved from the server', () => {
     let users = [ 1, 2, 3 ];
-    spyOn(service, 'getUsers').and.returnValue(Observable.from([ users ]));
+    spyOn(service, 'getUsers').and.returnValue(from([ users ]));
 
     component.ngOnInit();
 
@@ -37,7 +33,7 @@ describe('UsersComponent', () => {
 
     it('should remove the selected user from the list if the user confirms deletion', () => {
       spyOn(window, 'confirm').and.returnValue(true);
-      spyOn(service, 'deleteUser').and.returnValue(Observable.empty());
+      spyOn(service, 'deleteUser').and.returnValue(EMPTY);
 
       component.deleteUser(user);
 
@@ -54,7 +50,7 @@ describe('UsersComponent', () => {
 
     it('should call the server to delete the selected user if the user confirms deletion', () => {
       spyOn(window, 'confirm').and.returnValue(true);
-      let spy = spyOn(service, 'deleteUser').and.returnValue(Observable.empty());
+      let spy = spyOn(service, 'deleteUser').and.returnValue(EMPTY);
 
       component.deleteUser(user);
 
@@ -63,7 +59,7 @@ describe('UsersComponent', () => {
 
     it('should NOT call the server to delete the selected user if the user cancels', () => {
       spyOn(window, 'confirm').and.returnValue(false);
-      let spy = spyOn(service, 'deleteUser').and.returnValue(Observable.empty());
+      let spy = spyOn(service, 'deleteUser').and.returnValue(EMPTY);
 
       component.deleteUser(user);
 
@@ -75,7 +71,7 @@ describe('UsersComponent', () => {
       // We need to change the implementation of alert, otherwise 
       // it will popup a dialog when running our unit tests.
       spyOn(window, 'alert').and.callFake(() => {}); 
-      spyOn(service, 'deleteUser').and.returnValue(Observable.throw('error'));
+      spyOn(service, 'deleteUser').and.returnValue(throwError(() => 'error'));
 
       component.deleteUser(user);
 
@@ -85,7 +81,7 @@ describe('UsersComponent', () => {
     it('should display an error if the call to the server fails', () => {
       spyOn(window, 'confirm').and.returnValue(true);
       let spy = spyOn(window, 'alert').and.callFake(() => {}); 
-      spyOn(service, 'deleteUser').and.returnValue(Observable.throw('error'));
+      spyOn(service, 'deleteUser').and.returnValue(throwError(() => 'error'));
 
       component.deleteUser(user);
 

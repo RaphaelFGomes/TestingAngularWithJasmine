@@ -1,28 +1,25 @@
-/* tslint:disable:no-unused-variable */
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing'; 
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { DebugElement } from '@angular/core';
+import { provideRouter, RouterLink, RouterOutlet } from '@angular/router';
 
 import { AppComponent } from './app.component';
-import { RouterOutlet, RouterModule, RouterLinkWithHref } from '@angular/router';
 
 describe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      imports: [ RouterTestingModule.withRoutes([]) ],
-      declarations: [ AppComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ AppComponent ],
+      providers: [ provideRouter([]) ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AppComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges(); 
+    fixture.detectChanges();
   });
 
   // Testing RouterOutlet Components
@@ -31,11 +28,11 @@ describe('AppComponent', () => {
 
     expect(de).not.toBeNull();
   });
-  
-  it('should have a link to todos page', () => {
-    let debugElements = fixture.debugElement.queryAll(By.directive(RouterLinkWithHref));
 
-    let index = debugElements.findIndex(de => de.properties['href'] === '/todos');
+  it('should have a link to todos page', () => {
+    let debugElements = fixture.debugElement.queryAll(By.directive(RouterLink));
+
+    let index = debugElements.findIndex(de => de.attributes['href'] === '/todos');
     expect(index).toBeGreaterThan(-1);
   });
 
